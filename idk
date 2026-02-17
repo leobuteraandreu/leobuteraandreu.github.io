@@ -1,0 +1,715 @@
+Index · HTML
+Copy
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanctify — AI journal that deepens your Catholic faith</title>
+  <meta name="description" content="Sanctify uses AI to turn your daily reflections into spiritual insights — helping you grow closer to God, one prayer at a time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0D0D0D;
+      --white: #FFFFFF;
+      --off-white: #F7F5F0;
+      --accent: #C8973A;
+      --accent-light: #F2E4C4;
+      --muted: #6B6660;
+      --border: #E8E3DA;
+      --card-bg: #FDFCFA;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem; color: var(--black); text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-cta {
+      background: var(--black); color: var(--white) !important;
+      padding: 0.55rem 1.25rem; border-radius: 100px;
+      font-size: 0.875rem !important; font-weight: 600 !important;
+      transition: background .2s, transform .2s !important;
+    }
+    .nav-cta:hover { background: #333 !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 60px;
+      background: var(--off-white);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -40%; right: -10%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(200,151,58,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1160px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-text { position: relative; z-index: 1; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-light); color: #8A6020;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: .04em;
+      padding: 4px 12px; border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .pill::before { content: '✦'; font-size: .7rem; }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 5vw, 3.8rem);
+      line-height: 1.1; color: var(--black);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted);
+      line-height: 1.7; max-width: 480px;
+      margin-bottom: 2.25rem; font-weight: 400;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-main {
+      background: var(--black); color: var(--white);
+      padding: .85rem 1.75rem; border-radius: 100px;
+      text-decoration: none; font-weight: 600; font-size: 1rem;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .btn-main:hover {
+      background: #222; transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    }
+    .btn-ghost {
+      color: var(--muted); text-decoration: none;
+      font-size: .9rem; font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+      transition: color .2s;
+    }
+    .btn-ghost:hover { color: var(--black); }
+    .btn-ghost svg { transition: transform .2s; }
+    .btn-ghost:hover svg { transform: translateX(3px); }
+    .hero-trust {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 2rem; color: var(--muted); font-size: .82rem;
+    }
+    .stars { color: #F59E0B; letter-spacing: 1px; }
+
+    /* Phone mockup */
+    .hero-phone { display: flex; justify-content: center; position: relative; }
+    .phone-wrap {
+      width: 280px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .phone-outer {
+      background: var(--black);
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow:
+        0 40px 80px rgba(0,0,0,.22),
+        0 0 0 1px rgba(255,255,255,.06) inset;
+    }
+    .phone-screen {
+      background: var(--white);
+      border-radius: 34px;
+      overflow: hidden;
+      aspect-ratio: 9/19.5;
+      display: flex; flex-direction: column;
+    }
+    .ps-bar {
+      background: #F0EDE8;
+      height: 28px;
+      display: flex; align-items: flex-end;
+      padding: 0 16px 4px;
+      font-size: .6rem; color: #999; font-weight: 500;
+    }
+    .ps-body { flex: 1; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .ps-label { font-size: .6rem; font-weight: 700; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+    .ps-entry {
+      background: var(--off-white); border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .ps-entry-head { font-size: .62rem; color: var(--muted); margin-bottom: 4px; }
+    .ps-entry-text { font-size: .68rem; line-height: 1.5; color: var(--black); }
+    .ps-mood { display: flex; gap: 6px; margin-top: 6px; }
+    .ps-tag {
+      font-size: .55rem; font-weight: 600; padding: 2px 7px;
+      border-radius: 100px; background: var(--accent-light); color: #8A6020;
+    }
+    .ps-insight {
+      background: var(--black); border-radius: 12px; padding: 10px 12px;
+      margin-top: 2px;
+    }
+    .ps-insight-head { font-size: .58rem; color: rgba(255,255,255,.55); margin-bottom: 4px; }
+    .ps-insight-text { font-size: .66rem; line-height: 1.5; color: var(--white); }
+
+    /* ── SOCIAL PROOF BAR ── */
+    .proof-bar {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .proof-item { text-align: center; }
+    .proof-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.75rem; color: var(--black);
+    }
+    .proof-desc { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 100px 5%;
+      background: var(--white);
+    }
+    .section-label {
+      font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15; color: var(--black);
+      max-width: 560px;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .section-sub {
+      font-size: 1.05rem; color: var(--muted);
+      margin-top: 1rem; max-width: 540px; line-height: 1.7;
+    }
+    .features-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+      margin-top: 4rem;
+    }
+    .features-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .feat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.75rem 1.75rem;
+      display: flex; gap: 1.25rem;
+      transition: box-shadow .3s, transform .3s, border-color .3s;
+      cursor: default;
+    }
+    .feat-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,.07);
+      transform: translateY(-3px);
+      border-color: rgba(200,151,58,.3);
+    }
+    .feat-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--accent-light);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .feat-body h3 {
+      font-size: 1rem; font-weight: 600; color: var(--black);
+      margin-bottom: .35rem;
+    }
+    .feat-body p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+    .features-visual {
+      position: sticky; top: 100px;
+      display: flex; justify-content: center;
+    }
+    .vis-card {
+      width: 100%; max-width: 420px;
+      background: var(--off-white); border: 1px solid var(--border);
+      border-radius: 24px; padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,.08);
+    }
+    .vis-head { font-size: .75rem; font-weight: 700; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .vis-week { display: flex; gap: 6px; align-items: flex-end; height: 80px; margin-bottom: 1.25rem; }
+    .vis-bar { flex: 1; background: var(--border); border-radius: 6px; position: relative; overflow: hidden; }
+    .vis-bar-fill {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, var(--accent), rgba(200,151,58,.4));
+      border-radius: 6px;
+      transition: height .6s ease;
+    }
+    .vis-days { display: flex; gap: 6px; margin-bottom: 1.5rem; }
+    .vis-day { flex: 1; text-align: center; font-size: .65rem; color: var(--muted); font-weight: 500; }
+    .vis-divider { height: 1px; background: var(--border); margin-bottom: 1.25rem; }
+    .vis-insights { display: flex; flex-direction: column; gap: .75rem; }
+    .vis-insight-row { display: flex; justify-content: space-between; align-items: center; }
+    .vis-insight-label { font-size: .82rem; color: var(--black); font-weight: 500; }
+    .vis-bar-mini { width: 100px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .vis-bar-mini-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+
+    /* ── HOW IT WORKS ── */
+    .hiw {
+      background: var(--black); color: var(--white);
+      padding: 100px 5%; text-align: center;
+    }
+    .hiw .section-label { color: var(--accent); }
+    .hiw .section-title { color: var(--white); margin: 0 auto; text-align: center; }
+    .hiw .section-sub { color: rgba(255,255,255,.6); margin: 1rem auto 0; }
+    .hiw-steps {
+      max-width: 960px; margin: 4rem auto 0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; text-align: left;
+    }
+    .hiw-step {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 2rem;
+      transition: background .3s;
+    }
+    .hiw-step:hover { background: rgba(255,255,255,.07); }
+    .hiw-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem; color: var(--accent);
+      margin-bottom: 1rem; line-height: 1;
+    }
+    .hiw-step h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .5rem; }
+    .hiw-step p { font-size: .9rem; color: rgba(255,255,255,.6); line-height: 1.65; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--off-white);
+      padding: 100px 5%;
+    }
+    .testimonials .section-title { max-width: none; text-align: center; margin: 0 auto; }
+    .testimonials .section-label { text-align: center; }
+    .testi-grid {
+      max-width: 1100px; margin: 3.5rem auto 0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem;
+      transition: box-shadow .3s, transform .3s;
+    }
+    .testi-card:hover {
+      box-shadow: 0 10px 36px rgba(0,0,0,.08);
+      transform: translateY(-4px);
+    }
+    .testi-stars { color: #F59E0B; font-size: 1rem; margin-bottom: 1rem; }
+    .testi-text {
+      font-size: .95rem; line-height: 1.7; color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: .75rem; }
+    .testi-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .testi-name { font-size: .85rem; font-weight: 600; color: var(--black); }
+    .testi-meta { font-size: .75rem; color: var(--muted); }
+
+    /* ── DOWNLOAD ── */
+    .download {
+      padding: 100px 5%; text-align: center;
+      background: var(--white);
+    }
+    .download-inner {
+      max-width: 640px; margin: 0 auto;
+    }
+    .download h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .download p {
+      font-size: 1.05rem; color: var(--muted);
+      line-height: 1.7; margin-bottom: 2.5rem;
+    }
+    .store-badges { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .store-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--black); color: var(--white);
+      padding: .75rem 1.5rem; border-radius: 14px;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .store-badge:hover { background: #222; transform: translateY(-2px); }
+    .store-badge svg { flex-shrink: 0; }
+    .store-badge-text { text-align: left; }
+    .store-badge-sub { font-size: .65rem; opacity: .7; }
+    .store-badge-name { font-size: .95rem; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--off-white);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem; color: var(--black);
+    }
+    .footer-links { display: flex; gap: 1.75rem; flex-wrap: wrap; }
+    .footer-links a {
+      font-size: .85rem; color: var(--muted);
+      text-decoration: none; transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--black); }
+    .footer-copy { font-size: .8rem; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-phone { display: none; }
+      .features-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .features-visual { position: static; }
+      .hiw-steps { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .proof-bar { gap: 1.5rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">✝ <span>Sanctify</span></a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#download" class="nav-cta">Get the App</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="pill">Now available on iOS & Android</div>
+      <h1>AI journal that deepens your <em>Catholic faith</em></h1>
+      <p class="hero-sub">
+        Sanctify listens to your daily reflections, detects your spiritual mood, and surfaces personalized insights — helping you grow closer to God, effortlessly.
+      </p>
+      <div class="hero-buttons">
+        <a href="#download" class="btn-main">Download Free</a>
+        <a href="#how-it-works" class="btn-ghost">
+          See how it works
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="stars">★★★★★</span>
+        <span>4.9 · 2,400+ reviews · Free to start</span>
+      </div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-wrap">
+        <div class="phone-outer">
+          <div class="phone-screen">
+            <div class="ps-bar">9:41 AM</div>
+            <div class="ps-body">
+              <div class="ps-label">Today's Reflection</div>
+              <div class="ps-entry">
+                <div class="ps-entry-head">Morning · 7:32 AM</div>
+                <div class="ps-entry-text">"Felt peaceful during morning prayer today. The reading from Luke really spoke to me about forgiveness..."</div>
+                <div class="ps-mood">
+                  <span class="ps-tag">Peaceful ✦</span>
+                  <span class="ps-tag">Grateful</span>
+                </div>
+              </div>
+              <div class="ps-label">AI Spiritual Insight</div>
+              <div class="ps-insight">
+                <div class="ps-insight-head">Based on your last 7 entries</div>
+                <div class="ps-insight-text">You've mentioned forgiveness three times this week. Consider spending time with the Prodigal Son parable — it may resonate deeply right now.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item">
+    <div class="proof-num">50K+</div>
+    <div class="proof-desc">Active users</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">2.1M+</div>
+    <div class="proof-desc">Prayers logged</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">4.9 ★</div>
+    <div class="proof-desc">App Store rating</div>
+  </div>
+  <div class="proof-item">
+    <div class="proof-num">94%</div>
+    <div class="proof-desc">Feel spiritually closer to God</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">Features</div>
+  <div class="section-title">Everything you need for <em>spiritual growth</em></div>
+  <div class="section-sub">Built specifically for Catholics who want to build a deeper, more consistent prayer life — without it feeling like a chore.</div>
+  <div class="features-inner">
+    <div class="features-list">
+      <div class="feat-card">
+        <div class="feat-icon">🎙️</div>
+        <div class="feat-body">
+          <h3>Voice & Text Journaling</h3>
+          <p>Speak or type your reflections. Sanctify automatically detects your spiritual mood and organizes everything into searchable summaries.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-body">
+          <h3>AI Spiritual Insights</h3>
+          <p>Your personal AI companion reviews your entries to surface patterns in your faith, struggles, and moments of grace you might have missed.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📿</div>
+        <div class="feat-body">
+          <h3>Guided Rosary & Prayer</h3>
+          <p>Audio-guided rosary, Liturgy of the Hours, and a full library of traditional Catholic prayers — always at your fingertips.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📖</div>
+        <div class="feat-body">
+          <h3>Daily Scripture & Readings</h3>
+          <p>The daily Mass readings with AI-powered reflections tailored to what's on your heart, delivered every morning.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <div class="feat-body">
+          <h3>Weekly Faith Recap</h3>
+          <p>A beautiful summary of your spiritual week — moods, themes, answered prayers, and where God was working in your life.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <div class="feat-body">
+          <h3>Completely Private</h3>
+          <p>Your reflections are yours alone. Everything is encrypted and never used to train AI models. Confessional-level privacy.</p>
+        </div>
+      </div>
+    </div>
+    <div class="features-visual">
+      <div class="vis-card">
+        <div class="vis-head">Your week in faith</div>
+        <div class="vis-week">
+          <div class="vis-bar"><div class="vis-bar-fill" style="height:55%"></div></div>
+          <div class="vis-bar"><div class="vis-bar-fill" style="height:70%"></div></div>
+          <div class="vis-bar"><div class="vis-bar-fill" style="height:45%"></div></div>
+          <div class="vis-bar"><div class="vis-bar-fill" style="height:90%"></div></div>
+          <div class="vis-bar"><div class="vis-bar-fill" style="height:60%"></div></div>
+          <div class="vis-bar"><div class="vis-bar-fill" style="height:75%"></div></div>
+          <div class="vis-bar"><div class="vis-bar-fill" style="height:85%"></div></div>
+        </div>
+        <div class="vis-days">
+          <div class="vis-day">M</div><div class="vis-day">T</div><div class="vis-day">W</div>
+          <div class="vis-day">T</div><div class="vis-day">F</div><div class="vis-day">S</div>
+          <div class="vis-day">S</div>
+        </div>
+        <div class="vis-divider"></div>
+        <div class="vis-insights">
+          <div class="vis-insight-row">
+            <span class="vis-insight-label">Gratitude</span>
+            <div class="vis-bar-mini"><div class="vis-bar-mini-fill" style="width:78%"></div></div>
+          </div>
+          <div class="vis-insight-row">
+            <span class="vis-insight-label">Peace</span>
+            <div class="vis-bar-mini"><div class="vis-bar-mini-fill" style="width:65%"></div></div>
+          </div>
+          <div class="vis-insight-row">
+            <span class="vis-insight-label">Surrender</span>
+            <div class="vis-bar-mini"><div class="vis-bar-mini-fill" style="width:52%"></div></div>
+          </div>
+          <div class="vis-insight-row">
+            <span class="vis-insight-label">Consolation</span>
+            <div class="vis-bar-mini"><div class="vis-bar-mini-fill" style="width:88%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw" id="how-it-works">
+  <div class="section-label">How it works</div>
+  <div class="section-title">Three steps to a deeper prayer life</div>
+  <div class="section-sub">No complicated setup. Open the app, reflect, and let Sanctify do the rest.</div>
+  <div class="hiw-steps">
+    <div class="hiw-step">
+      <div class="hiw-num">01</div>
+      <h3>Reflect Daily</h3>
+      <p>Speak or type your thoughts, prayers, and feelings. It takes 2 minutes. Sanctify handles organization automatically.</p>
+    </div>
+    <div class="hiw-step">
+      <div class="hiw-num">02</div>
+      <h3>Receive AI Insights</h3>
+      <p>Our AI surfaces spiritual patterns — recurring themes, unanswered prayers, moments of grace — and suggests Scripture or practices for you.</p>
+    </div>
+    <div class="hiw-step">
+      <div class="hiw-num">03</div>
+      <h3>Grow Closer to God</h3>
+      <p>Watch your prayer life deepen week over week. See where you've grown, where you need grace, and how God is moving in your life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label">Testimonials</div>
+  <div class="section-title">What people are saying</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I've tried journaling for years and could never stick to it. Sanctify changed that. The voice journaling is so easy, and the weekly insights made me cry — in the best way."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Sarah M.</div>
+          <div class="testi-meta">Daily user · 8 months</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I have ADHD and never thought consistent prayer journaling was possible for me. Sanctify makes it so frictionless. The AI actually understands what I'm going through spiritually."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div>
+          <div class="testi-name">Michael P.</div>
+          <div class="testi-meta">Daily user · 5 months</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"My spiritual director recommended this and I was skeptical. Now I bring my Sanctify weekly recap to every session — it's transformed how we work together."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Maria R.</div>
+          <div class="testi-meta">Daily user · 1 year</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download" id="download">
+  <div class="download-inner">
+    <h2>Your spiritual journey starts with one reflection</h2>
+    <p>Download Sanctify free. No credit card required. Start your first journal entry in 60 seconds.</p>
+    <div class="store-badges">
+      <a href="#" class="store-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div class="store-badge-text">
+          <div class="store-badge-sub">Download on the</div>
+          <div class="store-badge-name">App Store</div>
+        </div>
+      </a>
+      <a href="#" class="store-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76c.3.17.64.22.99.14l13.2-7.62-2.93-2.93-11.26 10.41zm-1.7-20.1C1.17 4.04 1 4.55 1 5.11v13.78c0 .56.17 1.07.48 1.45l.08.07 7.72-7.72v-.18L1.56 3.59l-.08.07zm19.09 8.97l-2.77-1.6-3.14 3.14 3.14 3.14 2.79-1.61c.8-.46.8-1.21-.02-1.67zM4.17.24L17.37 7.86l-2.93 2.93L3.18.38C3.48.3 3.86.37 4.17.54z"/></svg>
+        <div class="store-badge-text">
+          <div class="store-badge-sub">Get it on</div>
+          <div class="store-badge-name">Google Play</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✝ Sanctify</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Support</a>
+    <a href="mailto:hello@sanctify.app">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Sanctify. All rights reserved.</div>
+</footer>
+
+<script>
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      window.scrollTo({ top: target.offsetTop - 68, behavior: 'smooth' });
+    });
+  });
+
+  // Fade-in on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.feat-card, .testi-card, .hiw-step, .proof-item').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity .5s ease ${i * 0.07}s, transform .5s ease ${i * 0.07}s`;
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
